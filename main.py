@@ -46,8 +46,6 @@ def read_axes_g():
     # Convert to g (1 mg/LSB => 0.001 g/LSB)
     return (x * 0.001, y * 0.001, z * 0.001)
 
-print("t_ms,ax_g,ay_g,az_g")
-
 t0 = time.ticks_ms()
 while True:
     ax, ay, az = read_axes_g()
