@@ -9,7 +9,7 @@ BAUD = 115200
 ser = serial.Serial(PORT, BAUD, timeout=0.1)
 
 def read_samples():
-    max_lines = 200
+    max_lines = 10
     out = []
     for _ in range(max_lines):
         raw = ser.readline()
@@ -46,7 +46,6 @@ def push(t_ms, ax, ay, az):
     if t0 is None:
         t0 = t_ms
     t = (t_ms - t0) / 1000
-    t_s.append(t)
     t_s.append(t); ax_b.append(ax); ay_b.append(ay); az_b.append(az)
 
 # Graph
@@ -81,7 +80,10 @@ def update(_frame):
     line_z.set_data(t_s, az_b)
 
     # autoscale y for each axis with padding
-    for axis, buf in ((ax_x, ax_b), (ax_y, ay_b), (ax_z, az_b)):
+
+    for axis, buf in ((ax_x, ax_b), (ax_y, ay_b), (ax_z, az_b)): # Assign axis and buf variables for each axis and the corresponding buffer
+
+        # Checks if buffer is empty, if it is 
         if buf:
             lo = min(buf); hi = max(buf)
             if lo == hi:
