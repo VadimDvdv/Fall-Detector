@@ -24,7 +24,7 @@ OUT_X_L = 0x28
 # CTRL_REG1: ODR=100Hz (0b0101 << 4 = 0x50), enable X/Y/Z (0x07) => 0x57
 i2c.writeto_mem(addr, CTRL_REG1, bytes([0x57]))
 
-# CTRL_REG4: BDU=1 (bit7), HR=1 (bit3), FS=±2g (00) => 0x88
+# CTRL_REG4: BDU=1 (bit7), HR=1 (bit3), FS=±4g (00) => 0x98
 i2c.writeto_mem(addr, CTRL_REG4, bytes([0x98]))
 
 time.sleep_ms(10)
@@ -45,5 +45,6 @@ while True:
     ax, ay, az = read_axes_g()
     t = time.ticks_diff(time.ticks_ms(), t0)
     # CSV line to host
-    print("{},{:.5f},{:.5f},{:.5f}".format(t, ax, ay, az))
+    acc_vector_mod = abs((ax ** 2 + ay ** 2 + az ** 2) ** 0.5)
+    print(f"{t},{ax:.5f},{ay:.5f},{az:.5f},{acc_vector_mod:.5f}")
     time.sleep_ms(10)  # ~100 samples/s
